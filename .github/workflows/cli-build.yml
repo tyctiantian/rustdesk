@@ -24,7 +24,10 @@ jobs:
           RUSTFLAGS: "-C target-feature=+crt-static"
           BINDGEN_EXTRA_CLANG_ARGS: "-IC:\\vcpkg\\installed\\x64-windows-static\\include"
         run: |
+          cd C:\
           C:\vcpkg\vcpkg.exe install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cd $env:GITHUB_WORKSPACE
           cargo build --release --no-default-features
 
       - name: Upload EXE
