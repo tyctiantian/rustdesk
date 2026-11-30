@@ -17,18 +17,13 @@ jobs:
         with:
           toolchain: 1.75.0
 
-      - name: Setup vcpkg
-        uses: lukka/run-vcpkg@v11
-        with:
-          vcpkgGitCommitId: 'a42af01b72c28a8e1d7b48107b33e4f28e555efe'
-
       - name: Install dependencies and build CLI
         shell: pwsh
         env:
-          VCPKG_ROOT: ${{ env.VCPKG_ROOT }}
+          VCPKG_ROOT: ${{ env.VCPKG_INSTALLATION_ROOT }}
           RUSTFLAGS: "-C target-feature=+crt-static"
         run: |
-          vcpkg install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
+          & "$env:VCPKG_ROOT\vcpkg.exe" install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
           cargo build --release
 
       - name: Upload EXE
