@@ -20,11 +20,11 @@ jobs:
       - name: Install dependencies and build CLI
         shell: pwsh
         env:
-          VCPKG_ROOT: ${{ env.VCPKG_INSTALLATION_ROOT }}
+          VCPKG_ROOT: C:\vcpkg
           RUSTFLAGS: "-C target-feature=+crt-static"
         run: |
-          & "$env:VCPKG_ROOT\vcpkg.exe" install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
-          cargo build --release
+          C:\vcpkg\vcpkg.exe install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
+          cargo build --release --no-default-features
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
