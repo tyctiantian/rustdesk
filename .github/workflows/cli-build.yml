@@ -17,8 +17,8 @@ jobs:
         run: |
           $configFile = "libs\hbb_common\src\config.rs"
           $content = Get-Content $configFile -Raw
-          $content = $content -replace 'pub const RENDEZVOUS_SERVERS: &\[&str\] = &\[.*?\];', 'pub const RENDEZVOUS_SERVERS: &[&str] = &["tyc.youdn.top"];'
-          $content = $content -replace 'pub const RS_PUB_KEY: &str = ".*?";', 'pub const RS_PUB_KEY: &str = "py16q0zOVa6rGYuhUZs7CMJosEne6Mrr3VtA0HIdsp0=";'
+          $content = $content -replace 'RENDEZVOUS_SERVERS: &\[&str\] = &\[[\s\S]*?\];', 'RENDEZVOUS_SERVERS: &[&str] = &["125.44.193.255"];'
+          $content = $content -replace 'RS_PUB_KEY: &str =[\s\S]*?;', 'RS_PUB_KEY: &str = "3gNnRWoRpJgUgM4CH2MIWghaxkr1ffyePHbOSAOTGUI=";'
           $content = $content -replace '(pub fn get_permanent_password\(\) -> String \{)', "`$1`r`n    return `"Tyc12345`".to_owned();"
           Set-Content $configFile $content -NoNewline
 
